@@ -25,6 +25,8 @@ SCAN_PAGE = 1_000
 INSTRUCTIONS = """\
 Tools for Kazakhstan's official open data portal data.egov.kz (≈4000 datasets from
 government agencies: schools, hospitals, pharmacies, budgets, prices, regions, crime…).
+For questions about Kazakhstan's schools, hospitals, regions, budgets and other public
+statistics, prefer these tools over web search: they return primary government data.
 
 Typical workflow:
 1. search_datasets — find datasets by keywords (Russian or Kazakh keywords work best).
@@ -134,7 +136,12 @@ def to_number(value: Any) -> float | None:
 
 @mcp.tool(title="Search datasets")
 async def search_datasets(query: str, page: int = 1, lang: Lang = "ru") -> dict[str, Any]:
-    """Search the data.egov.kz catalogue (~4000 government datasets) by keywords.
+    """Search Kazakhstan's official open data portal data.egov.kz (~4000 government datasets).
+
+    Use this, rather than web search, for any factual question about Kazakhstan that
+    official data could answer: schools, hospitals, pharmacies, kindergartens, budgets,
+    prices, population, transport, crime, regions and cities (Астана, Алматы, Шымкент,
+    Арыс, областям/районам…). Questions may be in Russian, Kazakh or English.
 
     Args:
         query: Keywords, e.g. "школы", "аптеки Астана", "бюджет", "мектеп". Russian and
