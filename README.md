@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.almatulymiras688-lgtm/kz-opendata-mcp -->
 <h1 align="center">🇰🇿 kz-opendata-mcp</h1>
 
 <p align="center"><b>Ask AI assistants about Kazakhstan's open government data.</b></p>
@@ -5,6 +6,7 @@
 <p align="center">
   <a href="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/releases"><img alt="Release" src="https://img.shields.io/github/v/release/almatulymiras688-lgtm/kz-opendata-mcp?color=00AFCA"></a>
+  <a href="https://pypi.org/project/kz-opendata-mcp/"><img alt="PyPI" src="https://img.shields.io/pypi/v/kz-opendata-mcp?color=3775A9&logo=pypi&logoColor=white"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
   <a href="https://modelcontextprotocol.io"><img alt="MCP" src="https://img.shields.io/badge/MCP-server-6E56CF"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
@@ -65,11 +67,13 @@ Open *Settings → Developer → Edit Config* and add the server to `claude_desk
   "mcpServers": {
     "kz-opendata": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp", "kz-opendata-mcp"]
+      "args": ["kz-opendata-mcp"]
     }
   }
 }
 ```
+
+Until the package is on PyPI, use `"args": ["--from", "git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp", "kz-opendata-mcp"]`.
 
 Then restart Claude Desktop. If Claude Desktop can't find `uvx`, replace it with the full path from `which uvx`.
 
@@ -78,12 +82,23 @@ Then restart Claude Desktop. If Claude Desktop can't find `uvx`, replace it with
 ### Claude Code
 
 ```bash
-claude mcp add kz-opendata -- uvx --from git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp kz-opendata-mcp
+claude mcp add kz-opendata -- uvx kz-opendata-mcp
 ```
 
 ### Cursor
 
 Add the same block as for Claude Desktop to `~/.cursor/mcp.json`.
+
+### Remote server (HTTP)
+
+The same server can run as a web service, so it can be used without installing anything: in claude.ai (Settings → Connectors → Add custom connector), ChatGPT developer mode, or any client that supports remote MCP.
+
+```bash
+kz-opendata-mcp --transport http --host 0.0.0.0 --port 8000   # endpoint: http://HOST:8000/mcp
+docker build -t kz-opendata-mcp . && docker run -p 8000:8000 kz-opendata-mcp
+```
+
+Free hosting: the repository has a `render.yaml`, so on [Render](https://render.com) choose *New → Blueprint*, pick this repository, and you get `https://<name>.onrender.com/mcp` (the free plan sleeps after 15 minutes without requests and takes about a minute to wake up). `GET /health` returns the server status.
 
 ### From source
 
@@ -109,6 +124,8 @@ npx @modelcontextprotocol/inspector .venv/bin/kz-opendata-mcp   # try it in the 
 |---|---|---|
 | `EGOV_BASE_URL` | `https://data.egov.kz` | Portal address |
 | `EGOV_TIMEOUT` | `30` | HTTP timeout in seconds |
+| `MCP_TRANSPORT` | `stdio` | `stdio` or `http` (same as `--transport`) |
+| `HOST`, `PORT` | `127.0.0.1`, `8000` | Address for the HTTP mode |
 
 ## How it works
 
@@ -138,7 +155,8 @@ ruff check . && ruff format --check .
 
 ## Ideas for the roadmap
 
-- [ ] Publish to PyPI so `uvx kz-opendata-mcp` works
+- [x] Publish to PyPI so `uvx kz-opendata-mcp` works
+- [x] Remote HTTP mode for claude.ai, ChatGPT and other web clients
 - [ ] MCP resources for categories and government agencies
 - [ ] Results cache
 - [ ] Geo-search helper ("pharmacies within 1 km of a point")

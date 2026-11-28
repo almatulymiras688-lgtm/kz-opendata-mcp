@@ -19,3 +19,18 @@ jobs:
       - run: uv pip install -e ".[dev]"
       - run: ruff check . && ruff format --check .
       - run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t kz-opendata-mcp .
+      - name: Start the HTTP server and check it answers
+        run: |
+          docker run -d --name mcp -p 8000:8000 kz-opendata-mcp
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8000/health && break; sleep 1; done
+          curl -fs -X POST http://127.0.0.1:8000/mcp \
+            -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -H 'mcp-protocol-version: 2025-06-18' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -q search_datasets
+          docker logs mcp
