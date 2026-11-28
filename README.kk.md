@@ -42,6 +42,8 @@
 
 Claude Desktop-ты қайта іске қосыңыз. Егер ол `uvx` таппаса, `which uvx` көрсеткен толық жолды жазыңыз.
 
+> **macOS:** Claude Desktop `~/Documents`, `~/Desktop` және `~/Downloads` ішіндегі файлдарды оқи алмайды (құпиялылық қорғанысы), сондықтан сол жерге орнатылған сервер `PermissionError: Operation not permitted` қатесімен құлайды. Бастапқы кодты кез келген жерде сақтай беріңіз, бірақ серверді құрал ретінде орнатыңыз: `uv tool install --python 3.12 /жол/kz-opendata-mcp`, ал `command` ішіне `~/.local/bin/kz-opendata-mcp` толық жолын жазыңыз.
+
 ### Claude Code
 
 ```bash

@@ -42,6 +42,8 @@
 
 Перезапустите Claude Desktop. Если он не находит `uvx`, укажите полный путь из `which uvx`.
 
+> **macOS:** Claude Desktop не может читать файлы в `~/Documents`, `~/Desktop` и `~/Downloads` (защита приватности), поэтому сервер, установленный там, падает с `PermissionError: Operation not permitted`. Исходники можно держать где угодно, но установите сервер как инструмент: `uv tool install --python 3.12 /путь/к/kz-opendata-mcp`, и в `command` укажите полный путь к `~/.local/bin/kz-opendata-mcp`.
+
 ### Claude Code
 
 ```bash

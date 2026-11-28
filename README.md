@@ -42,6 +42,8 @@ Open *Settings → Developer → Edit Config* and add the server to `claude_desk
 
 Then restart Claude Desktop. If Claude Desktop can't find `uvx`, replace it with the full path from `which uvx`.
 
+> **macOS:** Claude Desktop can't read files in `~/Documents`, `~/Desktop` or `~/Downloads` (privacy protection), so a server installed there fails with `PermissionError: Operation not permitted`. Keep the source anywhere you like, but install it as a tool with `uv tool install --python 3.12 /path/to/kz-opendata-mcp` and use `~/.local/bin/kz-opendata-mcp` (as a full path) as the `command`.
+
 ### Claude Code
 
 ```bash
