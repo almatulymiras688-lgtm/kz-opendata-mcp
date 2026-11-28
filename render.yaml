@@ -1,0 +1,7 @@
+# One-click deploy to Render's free plan: https://render.com/deploy
+services:
+  - type: web
+    name: kz-opendata-mcp
+    runtime: docker
+    plan: free
+    healthCheckPath: /health

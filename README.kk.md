@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/releases"><img alt="Release" src="https://img.shields.io/github/v/release/almatulymiras688-lgtm/kz-opendata-mcp?color=00AFCA"></a>
+  <a href="https://pypi.org/project/kz-opendata-mcp/"><img alt="PyPI" src="https://img.shields.io/pypi/v/kz-opendata-mcp?color=3775A9&logo=pypi&logoColor=white"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
   <a href="https://modelcontextprotocol.io"><img alt="MCP" src="https://img.shields.io/badge/MCP-server-6E56CF"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
@@ -65,11 +66,13 @@ flowchart LR
   "mcpServers": {
     "kz-opendata": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp", "kz-opendata-mcp"]
+      "args": ["kz-opendata-mcp"]
     }
   }
 }
 ```
+
+Пакет PyPI-да болмаса, `"args": ["--from", "git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp", "kz-opendata-mcp"]` жазыңыз.
 
 Claude Desktop-ты қайта іске қосыңыз. Егер ол `uvx` таппаса, `which uvx` көрсеткен толық жолды жазыңыз.
 
@@ -78,12 +81,23 @@ Claude Desktop-ты қайта іске қосыңыз. Егер ол `uvx` та
 ### Claude Code
 
 ```bash
-claude mcp add kz-opendata -- uvx --from git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp kz-opendata-mcp
+claude mcp add kz-opendata -- uvx kz-opendata-mcp
 ```
 
 ### Cursor
 
 Claude Desktop-тағы блокты `~/.cursor/mcp.json` файлына қосыңыз.
+
+### Қашықтағы сервер (HTTP)
+
+Сол серверді веб-сервис ретінде іске қосып, ештеңе орнатпай қолдануға болады: claude.ai-да (Settings → Connectors → Add custom connector), ChatGPT әзірлеуші режимінде және қашықтағы MCP-ді қолдайтын кез келген клиентте.
+
+```bash
+kz-opendata-mcp --transport http --host 0.0.0.0 --port 8000   # мекенжайы: http://HOST:8000/mcp
+docker build -t kz-opendata-mcp . && docker run -p 8000:8000 kz-opendata-mcp
+```
+
+Тегін хостинг: репозиторийде `render.yaml` бар. [Render](https://render.com) сайтында *New → Blueprint* таңдап, осы репозиторийді көрсетсеңіз, `https://<атауы>.onrender.com/mcp` мекенжайын аласыз. Тегін тарифте сервер 15 минут сұраусыз тұрса ұйықтап қалады да, шамамен бір минутта оянады. `GET /health` сервердің күйін көрсетеді.
 
 ### Бастапқы кодтан
 
@@ -109,6 +123,8 @@ npx @modelcontextprotocol/inspector .venv/bin/kz-opendata-mcp   # браузер
 |---|---|---|
 | `EGOV_BASE_URL` | `https://data.egov.kz` | Портал мекенжайы |
 | `EGOV_TIMEOUT` | `30` | HTTP күту уақыты, секунд |
+| `MCP_TRANSPORT` | `stdio` | `stdio` немесе `http` (`--transport` сияқты) |
+| `HOST`, `PORT` | `127.0.0.1`, `8000` | HTTP режимінің мекенжайы |
 
 ## Қалай жұмыс істейді
 
@@ -138,7 +154,8 @@ ruff check . && ruff format --check .
 
 ## Болашақ жоспарлар
 
-- [ ] `uvx kz-opendata-mcp` жұмыс істеуі үшін PyPI-ға жариялау
+- [x] `uvx kz-opendata-mcp` жұмыс істеуі үшін PyPI-ға жариялау
+- [x] claude.ai, ChatGPT және басқа веб-клиенттер үшін қашықтағы HTTP режимі
 - [ ] Санаттар мен мемлекеттік органдарға арналған MCP-ресурстар
 - [ ] Нәтижелер кэші
 - [ ] Ыңғайлы геоіздеу («нүктеден 1 км радиустағы дәріханалар»)

@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/releases"><img alt="Release" src="https://img.shields.io/github/v/release/almatulymiras688-lgtm/kz-opendata-mcp?color=00AFCA"></a>
+  <a href="https://pypi.org/project/kz-opendata-mcp/"><img alt="PyPI" src="https://img.shields.io/pypi/v/kz-opendata-mcp?color=3775A9&logo=pypi&logoColor=white"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
   <a href="https://modelcontextprotocol.io"><img alt="MCP" src="https://img.shields.io/badge/MCP-server-6E56CF"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
@@ -65,11 +66,13 @@ flowchart LR
   "mcpServers": {
     "kz-opendata": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp", "kz-opendata-mcp"]
+      "args": ["kz-opendata-mcp"]
     }
   }
 }
 ```
+
+Пока пакета нет в PyPI, используйте `"args": ["--from", "git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp", "kz-opendata-mcp"]`.
 
 Перезапустите Claude Desktop. Если он не находит `uvx`, укажите полный путь из `which uvx`.
 
@@ -78,12 +81,23 @@ flowchart LR
 ### Claude Code
 
 ```bash
-claude mcp add kz-opendata -- uvx --from git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp kz-opendata-mcp
+claude mcp add kz-opendata -- uvx kz-opendata-mcp
 ```
 
 ### Cursor
 
 Добавьте тот же блок, что и для Claude Desktop, в `~/.cursor/mcp.json`.
+
+### Удалённый сервер (HTTP)
+
+Тот же сервер можно запустить как веб-сервис и подключать без установки: в claude.ai (Settings → Connectors → Add custom connector), в режиме разработчика ChatGPT и в любом клиенте с поддержкой удалённых MCP.
+
+```bash
+kz-opendata-mcp --transport http --host 0.0.0.0 --port 8000   # адрес: http://HOST:8000/mcp
+docker build -t kz-opendata-mcp . && docker run -p 8000:8000 kz-opendata-mcp
+```
+
+Бесплатный хостинг: в репозитории есть `render.yaml`. На [Render](https://render.com) выберите *New → Blueprint* и этот репозиторий, и получите адрес `https://<имя>.onrender.com/mcp`. На бесплатном тарифе сервер засыпает после 15 минут без запросов и просыпается примерно за минуту. `GET /health` показывает состояние сервера.
 
 ### Из исходников
 
@@ -109,6 +123,8 @@ npx @modelcontextprotocol/inspector .venv/bin/kz-opendata-mcp   # попробо
 |---|---|---|
 | `EGOV_BASE_URL` | `https://data.egov.kz` | Адрес портала |
 | `EGOV_TIMEOUT` | `30` | Таймаут HTTP в секундах |
+| `MCP_TRANSPORT` | `stdio` | `stdio` или `http` (то же, что `--transport`) |
+| `HOST`, `PORT` | `127.0.0.1`, `8000` | Адрес для режима HTTP |
 
 ## Как это работает
 
@@ -138,7 +154,8 @@ ruff check . && ruff format --check .
 
 ## Идеи на будущее
 
-- [ ] Публикация в PyPI, чтобы работал `uvx kz-opendata-mcp`
+- [x] Публикация в PyPI, чтобы работал `uvx kz-opendata-mcp`
+- [x] Удалённый режим по HTTP для claude.ai, ChatGPT и других веб-клиентов
 - [ ] MCP-ресурсы для категорий и госорганов
 - [ ] Кэш результатов
 - [ ] Удобный геопоиск («аптеки в радиусе 1 км от точки»)

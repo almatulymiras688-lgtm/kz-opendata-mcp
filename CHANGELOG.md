@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.0 (2026-11-28)
+
+- Remote mode: `kz-opendata-mcp --transport http` serves streamable HTTP at `/mcp` (stateless, JSON responses), plus `GET /health`.
+- Dockerfile and `render.yaml` for free hosting on Render.
+- Published to PyPI: `uvx kz-opendata-mcp`.
+- `server.json` for the official MCP Registry.
+- Tool descriptions steer assistants to data.egov.kz instead of web search.
+- Fix: the shared HTTP client is no longer closed by a per-session hook, which could break parallel HTTP requests.
+
 ## v0.1.0 (2026-11-28)
 
 First release.

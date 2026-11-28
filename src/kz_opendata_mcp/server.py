@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
+import argparse
 import os
 import re
 from collections import defaultdict
-from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
 from typing import Any, Literal
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from starlette.requests import Request
+from starlette.responses import JSONResponse
 
 from . import __version__
 from .client import BASE_URL, EgovClient, EgovError
@@ -58,24 +59,21 @@ def set_client(client: EgovClient | None) -> None:
     _client = client
 
 
-@asynccontextmanager
-async def lifespan(_server: MCPServer) -> AsyncIterator[None]:
-    try:
-        yield
-    finally:
-        if _client is not None:
-            await _client.aclose()
-            set_client(None)
-
-
 mcp = MCPServer(
     name="kz-opendata",
     title="Kazakhstan Open Data (data.egov.kz)",
     instructions=INSTRUCTIONS,
     website_url="https://data.egov.kz",
     version=__version__,
-    lifespan=lifespan,
 )
+# The shared HTTP client lives for the whole process. It is not closed in a lifespan
+# hook because in stateless HTTP mode every request runs its own session, and closing
+# the client there would break requests running in parallel.
+
+
+@mcp.custom_route("/health", methods=["GET"], include_in_schema=False)
+async def health(_request: Request) -> JSONResponse:
+    return JSONResponse({"status": "ok", "server": "kz-opendata", "version": __version__})
 
 
 async def _call(coro: Any) -> Any:
@@ -358,8 +356,34 @@ async def aggregate_dataset(
     return out
 
 
-def main() -> None:
-    mcp.run()
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(
+        prog="kz-opendata-mcp", description="MCP server for Kazakhstan's open data portal data.egov.kz"
+    )
+    parser.add_argument(
+        "--transport",
+        choices=["stdio", "http"],
+        default=os.environ.get("MCP_TRANSPORT", "stdio"),
+        help="stdio (default, for Claude Desktop/Cursor) or http (streamable HTTP, for remote use)",
+    )
+    parser.add_argument(
+        "--host", default=os.environ.get("HOST", "127.0.0.1"), help="HTTP host (default 127.0.0.1)"
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=int(os.environ.get("PORT", "8000")),
+        help="HTTP port (default 8000, or $PORT)",
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    args = parser.parse_args(argv)
+
+    if args.transport == "stdio":
+        mcp.run()
+    else:
+        # Stateless + JSON responses: every request stands alone, so the server scales
+        # horizontally and works behind simple hosting proxies. Endpoint: /mcp
+        mcp.run("streamable-http", host=args.host, port=args.port, stateless_http=True, json_response=True)
 
 
 if __name__ == "__main__":
