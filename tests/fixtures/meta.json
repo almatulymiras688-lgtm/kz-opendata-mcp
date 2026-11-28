@@ -1,0 +1,7 @@
+{"owner":{"fullnameKk":"\"ОҚО білім басқармасы\" ММ","fullnameRu":"ГУ \"Управление образования ЮКО\""},
+ "descriptionRu":"Информация о школах","descriptionKk":"Мектептер туралы мәліметтер",
+ "keywords":["мектеп"," школы"],"nameRu":"Список школ","nameKk":"Мектептер тізімі","nameEn":"",
+ "apiUri":"mektepter_tizimi","modifiedDate":"2016-05-19T15:28:37.967Z",
+ "fields":{"name":{"labelRu":"Город, район","labelKk":"Аудан, қала","type":"string"},
+           "name2":{"labelRu":"наименование школы","labelKk":"мектеп атауы","type":"string"},
+           "name6":{"labelRu":"численность учеников (человек)","labelKk":"оқушылар саны","type":"string"}}}
