@@ -90,6 +90,8 @@ claude mcp add kz-opendata -- uvx kz-opendata-mcp
 
 ### Удалённый сервер (HTTP)
 
+**Публичный сервер:** `https://kz-opendata-mcp.onrender.com/mcp`. Добавьте его в claude.ai в *Settings → Connectors → Add custom connector*, ничего не устанавливая, или в ChatGPT в режиме разработчика. Он работает на бесплатном тарифе Render, поэтому первый запрос после простоя может занять около минуты.
+
 Тот же сервер можно запустить как веб-сервис и подключать без установки: в claude.ai (Settings → Connectors → Add custom connector), в режиме разработчика ChatGPT и в любом клиенте с поддержкой удалённых MCP.
 
 ```bash
