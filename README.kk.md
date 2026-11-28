@@ -1,4 +1,15 @@
-# kz-opendata-mcp
+<h1 align="center">🇰🇿 kz-opendata-mcp</h1>
+
+<p align="center"><b>ИИ-ассистенттерден Қазақстанның ашық мемлекеттік деректері туралы сұраңыз.</b></p>
+
+<p align="center">
+  <a href="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/releases"><img alt="Release" src="https://img.shields.io/github/v/release/almatulymiras688-lgtm/kz-opendata-mcp?color=00AFCA"></a>
+  <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
+  <a href="https://modelcontextprotocol.io"><img alt="MCP" src="https://img.shields.io/badge/MCP-server-6E56CF"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
+  <a href="https://data.egov.kz"><img alt="data.egov.kz" src="https://img.shields.io/badge/data-data.egov.kz-FEC50C"></a>
+</p>
 
 [English](README.md) · [Русский](README.ru.md) · **Қазақша**
 
@@ -11,6 +22,26 @@
 > Ассистент `search_datasets("мектеп")`, содан кейін `get_dataset_info("mektepter_tizimi")` және `aggregate_dataset(group_by="name7", filters={"name": "Арыс"})` шақырады да, былай жауап береді: *39 мектеп: 22 жалпы орта мектеп (ЖОМ), 9 шағын жинақты бастауыш мектеп (ШЖБМ), 5 бастауыш мектеп (БМ)…* Жауаппен бірге дереккөзге сілтеме де береді.
 
 **API-кілт қажет емес.** Сервер порталдың ашық эндпоинттерін пайдаланады.
+
+## Демо
+
+Порталдан алынған нақты жауаптар (осы сервер қосылған Claude Desktop, 2026 жылғы қараша):
+
+> **Сіз:** Түркістан облысындағы мектептерді түрлері бойынша санап бер.
+>
+> **Claude:** *(search_datasets → get_dataset_info → aggregate_dataset)* «Мектептер тізімі» деректер жинағы бойынша (1040 жол, 2016 жыл): жалпы орта мектеп (ЖОМ) 729, шағын жинақты бастауыш (ШЖБМ) 68, НОМ 64, шағын жинақты жалпы орта (ШЖЖОМ) 55, бастауыш (БМ) 40, ОМ 24… Деректердегі 14-ке жуық жол — аудандар бойынша қорытынды.
+
+> **Сіз:** Қай ауданда балабақша ең көп?
+>
+> **Claude:** Порталдағы Түркістан облысының деректер жинағы бос, бірақ Абай облысы бойынша жаңа деректер бар (2025 жылғы желтоқсан): 177 балабақша, ең көбі Семейде (74), одан кейін Аягөз (12) және Үржар (5).
+
+```mermaid
+flowchart LR
+    U["Сіз: қарапайым тілмен сұрақ"] --> A["ИИ-ассистент<br/>Claude · Cursor · …"]
+    A -- MCP --> S["kz-opendata-mcp"]
+    S -- "іздеу · метадеректер · сұраулар" --> P[("data.egov.kz<br/>~4000 деректер жинағы")]
+    P --> S --> A --> U
+```
 
 ## Құралдар
 
@@ -34,7 +65,7 @@
   "mcpServers": {
     "kz-opendata": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/<your-username>/kz-opendata-mcp", "kz-opendata-mcp"]
+      "args": ["--from", "git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp", "kz-opendata-mcp"]
     }
   }
 }
@@ -47,7 +78,7 @@ Claude Desktop-ты қайта іске қосыңыз. Егер ол `uvx` та
 ### Claude Code
 
 ```bash
-claude mcp add kz-opendata -- uvx --from git+https://github.com/<your-username>/kz-opendata-mcp kz-opendata-mcp
+claude mcp add kz-opendata -- uvx --from git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp kz-opendata-mcp
 ```
 
 ### Cursor
@@ -57,7 +88,7 @@ Claude Desktop-тағы блокты `~/.cursor/mcp.json` файлына қос�
 ### Бастапқы кодтан
 
 ```bash
-git clone https://github.com/<your-username>/kz-opendata-mcp
+git clone https://github.com/almatulymiras688-lgtm/kz-opendata-mcp
 cd kz-opendata-mcp
 uv venv && uv pip install -e ".[dev]"
 .venv/bin/kz-opendata-mcp            # stdio-сервер

@@ -1,4 +1,15 @@
-# kz-opendata-mcp
+<h1 align="center">🇰🇿 kz-opendata-mcp</h1>
+
+<p align="center"><b>Ask AI assistants about Kazakhstan's open government data.</b></p>
+
+<p align="center">
+  <a href="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/releases"><img alt="Release" src="https://img.shields.io/github/v/release/almatulymiras688-lgtm/kz-opendata-mcp?color=00AFCA"></a>
+  <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
+  <a href="https://modelcontextprotocol.io"><img alt="MCP" src="https://img.shields.io/badge/MCP-server-6E56CF"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
+  <a href="https://data.egov.kz"><img alt="data.egov.kz" src="https://img.shields.io/badge/data-data.egov.kz-FEC50C"></a>
+</p>
 
 **English** · [Русский](README.ru.md) · [Қазақша](README.kk.md)
 
@@ -11,6 +22,26 @@ Connect it to Claude Desktop, Claude Code, Cursor or any other MCP client, and a
 > The assistant calls `search_datasets("школ")`, then `get_dataset_info("mektepter_tizimi")`, then `aggregate_dataset(group_by="name7", filters={"name": "Арыс"})`, and answers: *39 schools. 22 are general secondary schools (ЖОМ), 9 are small-class primary schools (ШЖБМ), 5 are primary schools (БМ)…*, with a link to the source dataset.
 
 **No API key needed.** The server uses the portal's public endpoints.
+
+## Demo
+
+Real answers from the portal, shortened (Claude Desktop with this server, November 2026):
+
+> **You:** Count schools in Turkestan region by type.
+>
+> **Claude:** *(search_datasets → get_dataset_info → aggregate_dataset)* According to the "List of schools" dataset (1,040 rows, 2016): general secondary (ЖОМ) 729, small-class primary (ШЖБМ) 68, НОМ 64, small-class secondary (ШЖЖОМ) 55, primary (БМ) 40, ОМ 24… Note: about 14 rows are district totals mixed into the data.
+
+> **You:** Which district has the most kindergartens?
+>
+> **Claude:** The Turkestan dataset on the portal is empty, but Abai region has fresh data (December 2025): 177 kindergartens, most of them in Semey (74), then Ayagoz (12) and Urzhar (5).
+
+```mermaid
+flowchart LR
+    U["You: a question in plain language"] --> A["AI assistant<br/>Claude · Cursor · …"]
+    A -- MCP --> S["kz-opendata-mcp"]
+    S -- "search · meta · query" --> P[("data.egov.kz<br/>~4000 datasets")]
+    P --> S --> A --> U
+```
 
 ## Tools
 
@@ -34,7 +65,7 @@ Open *Settings → Developer → Edit Config* and add the server to `claude_desk
   "mcpServers": {
     "kz-opendata": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/<your-username>/kz-opendata-mcp", "kz-opendata-mcp"]
+      "args": ["--from", "git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp", "kz-opendata-mcp"]
     }
   }
 }
@@ -47,7 +78,7 @@ Then restart Claude Desktop. If Claude Desktop can't find `uvx`, replace it with
 ### Claude Code
 
 ```bash
-claude mcp add kz-opendata -- uvx --from git+https://github.com/<your-username>/kz-opendata-mcp kz-opendata-mcp
+claude mcp add kz-opendata -- uvx --from git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp kz-opendata-mcp
 ```
 
 ### Cursor
@@ -57,7 +88,7 @@ Add the same block as for Claude Desktop to `~/.cursor/mcp.json`.
 ### From source
 
 ```bash
-git clone https://github.com/<your-username>/kz-opendata-mcp
+git clone https://github.com/almatulymiras688-lgtm/kz-opendata-mcp
 cd kz-opendata-mcp
 uv venv && uv pip install -e ".[dev]"
 .venv/bin/kz-opendata-mcp            # stdio server

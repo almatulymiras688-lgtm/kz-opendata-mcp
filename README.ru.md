@@ -1,4 +1,15 @@
-# kz-opendata-mcp
+<h1 align="center">🇰🇿 kz-opendata-mcp</h1>
+
+<p align="center"><b>Спрашивайте ИИ-ассистентов об открытых госданных Казахстана.</b></p>
+
+<p align="center">
+  <a href="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/almatulymiras688-lgtm/kz-opendata-mcp/releases"><img alt="Release" src="https://img.shields.io/github/v/release/almatulymiras688-lgtm/kz-opendata-mcp?color=00AFCA"></a>
+  <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
+  <a href="https://modelcontextprotocol.io"><img alt="MCP" src="https://img.shields.io/badge/MCP-server-6E56CF"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
+  <a href="https://data.egov.kz"><img alt="data.egov.kz" src="https://img.shields.io/badge/data-data.egov.kz-FEC50C"></a>
+</p>
 
 [English](README.md) · **Русский** · [Қазақша](README.kk.md)
 
@@ -11,6 +22,26 @@
 > Ассистент вызывает `search_datasets("школ")`, затем `get_dataset_info("mektepter_tizimi")` и `aggregate_dataset(group_by="name7", filters={"name": "Арыс"})`, после чего отвечает: *39 школ, из них 22 общеобразовательные (ЖОМ), 9 малокомплектных начальных (ШЖБМ), 5 начальных (БМ)…* и даёт ссылку на исходный датасет.
 
 **API-ключ не нужен.** Сервер работает через публичные эндпоинты портала.
+
+## Демо
+
+Настоящие ответы с портала (Claude Desktop с этим сервером, ноябрь 2026):
+
+> **Вы:** Посчитай школы по типам в Туркестанской области.
+>
+> **Claude:** *(search_datasets → get_dataset_info → aggregate_dataset)* По датасету «Список школ» (1040 строк, 2016 год): общеобразовательные (ЖОМ) 729, малокомплектные начальные (ШЖБМ) 68, НОМ 64, малокомплектные общеобразовательные (ШЖЖОМ) 55, начальные (БМ) 40, ОМ 24… Около 14 строк в данных — это итоги по районам.
+
+> **Вы:** В каком районе больше всего детсадов?
+>
+> **Claude:** Датасет по Туркестанской области на портале пустой, но есть свежие данные по области Абай (декабрь 2025): 177 детсадов, больше всего в Семее (74), дальше Аягоз (12) и Урджар (5).
+
+```mermaid
+flowchart LR
+    U["Вы: вопрос обычным языком"] --> A["ИИ-ассистент<br/>Claude · Cursor · …"]
+    A -- MCP --> S["kz-opendata-mcp"]
+    S -- "поиск · метаданные · запросы" --> P[("data.egov.kz<br/>~4000 датасетов")]
+    P --> S --> A --> U
+```
 
 ## Инструменты
 
@@ -34,7 +65,7 @@
   "mcpServers": {
     "kz-opendata": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/<your-username>/kz-opendata-mcp", "kz-opendata-mcp"]
+      "args": ["--from", "git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp", "kz-opendata-mcp"]
     }
   }
 }
@@ -47,7 +78,7 @@
 ### Claude Code
 
 ```bash
-claude mcp add kz-opendata -- uvx --from git+https://github.com/<your-username>/kz-opendata-mcp kz-opendata-mcp
+claude mcp add kz-opendata -- uvx --from git+https://github.com/almatulymiras688-lgtm/kz-opendata-mcp kz-opendata-mcp
 ```
 
 ### Cursor
@@ -57,7 +88,7 @@ claude mcp add kz-opendata -- uvx --from git+https://github.com/<your-username>/
 ### Из исходников
 
 ```bash
-git clone https://github.com/<your-username>/kz-opendata-mcp
+git clone https://github.com/almatulymiras688-lgtm/kz-opendata-mcp
 cd kz-opendata-mcp
 uv venv && uv pip install -e ".[dev]"
 .venv/bin/kz-opendata-mcp            # stdio-сервер
