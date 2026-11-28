@@ -91,6 +91,8 @@ Add the same block as for Claude Desktop to `~/.cursor/mcp.json`.
 
 ### Remote server (HTTP)
 
+**Public instance:** `https://kz-opendata-mcp.onrender.com/mcp`. Add it in claude.ai under *Settings → Connectors → Add custom connector* (no installation needed), or in ChatGPT with developer mode. It runs on Render's free plan, so the first request after a quiet period can take about a minute.
+
 The same server can run as a web service, so it can be used without installing anything: in claude.ai (Settings → Connectors → Add custom connector), ChatGPT developer mode, or any client that supports remote MCP.
 
 ```bash
