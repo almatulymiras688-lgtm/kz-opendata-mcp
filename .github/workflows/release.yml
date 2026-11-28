@@ -3,6 +3,11 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version tag to create, e.g. v0.1.0"
+        required: true
 
 permissions:
   contents: write
@@ -17,8 +22,8 @@ jobs:
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           notes=".github/release-notes/${TAG}.md"
           if [ -f "$notes" ]; then flag=(--notes-file "$notes"); else flag=(--generate-notes); fi
-          gh release create "$TAG" dist/* --title "$TAG" "${flag[@]}"
+          gh release create "$TAG" dist/* --target "$GITHUB_SHA" --title "$TAG" "${flag[@]}"
