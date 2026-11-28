@@ -23,10 +23,11 @@ The registry lists the PyPI package. PyPI ownership is checked through the
 `mcp-name: io.github.almatulymiras688-lgtm/kz-opendata-mcp` line at the top of `README.md`,
 which ends up in the package description on PyPI.
 
-After the version in `server.json` is on PyPI:
+The **Publish to MCP Registry** workflow (`.github/workflows/registry.yml`) does this automatically after every successful Release run, using GitHub OIDC (no tokens). It can also be run by hand from the Actions tab.
+
+To publish from your own computer instead:
 
 ```bash
-# macOS / Linux
 brew install mcp-publisher        # or download it from github.com/modelcontextprotocol/registry/releases
 mcp-publisher login github        # opens a browser to sign in as almatulymiras688-lgtm
 mcp-publisher publish             # reads server.json in the repository root
